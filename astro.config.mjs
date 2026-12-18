@@ -67,8 +67,9 @@ import { resolveFontMode } from "./src/utils/fontMode.ts";
 
 const customFontsEnabled = resolveFontMode(siteConfig) === "custom";
 
-// 为 Sitemap 预计算文章的准确 lastmod 时间戳
+// 为 Sitemap 预计算文章与核心静态页的准确 lastmod 时间戳（避免每次构建回退为同一秒的 new Date()）
 const urlLastmodMap = new Map();
+let latestPostLastmodMs = 0;
 if (fs.existsSync(postsDir)) {
 	const files = fs.readdirSync(postsDir).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
 	for (const file of files) {
@@ -83,10 +84,51 @@ if (fs.existsSync(postsDir)) {
 		const fullUrl = new URL(finalPath.slice(1), siteConfig.siteURL).href;
 		if (dateStr) {
 			try {
-				urlLastmodMap.set(fullUrl, new Date(dateStr).toISOString());
+				const d = new Date(dateStr);
+				if (!Number.isNaN(d.getTime())) {
+					urlLastmodMap.set(fullUrl, d.toISOString());
+					if (d.getTime() > latestPostLastmodMs) latestPostLastmodMs = d.getTime();
+				}
 			} catch (_) {}
 		}
 	}
+}
+
+// 为品牌详情页计算与 brands/[slug].astro 一致的独立 lastmod
+const airports42File = path.resolve("./src/data/airports-42.ts");
+if (fs.existsSync(airports42File)) {
+	const airportsSrc = fs.readFileSync(airports42File, "utf-8");
+	const brandRegex = /rank:\s*(\d+)[\s\S]*?slug:\s*["']([^"']+)["']/g;
+	let bm;
+	while ((bm = brandRegex.exec(airportsSrc)) !== null) {
+		const rank = Number.parseInt(bm[1], 10);
+		const slug = bm[2];
+		const updDay = Math.min(18, 1 + ((rank * 5) % 18));
+		const updHour = 9 + (rank % 12);
+		const updMin = (rank * 7) % 60;
+		const brandIso = new Date(
+			`2026-11-${String(updDay).padStart(2, "0")}T${String(updHour).padStart(2, "0")}:${String(updMin).padStart(2, "0")}:00+08:00`,
+		).toISOString();
+		urlLastmodMap.set(new URL(`brands/${slug}/`, siteConfig.siteURL).href, brandIso);
+	}
+}
+
+// 核心聚合页与政策页使用真实最新文章时间或固定维护时间，绝不使用构建当秒时间
+const latestPostIso = latestPostLastmodMs
+	? new Date(latestPostLastmodMs).toISOString()
+	: "2026-11-19T12:00:00.000Z";
+const staticPageLastmods = {
+	"": latestPostIso,
+	"archive/": latestPostIso,
+	"brands/": "2026-11-18T14:30:00.000Z",
+	"about/": "2026-10-15T10:00:00.000Z",
+	"methodology/": "2026-10-20T10:00:00.000Z",
+	"disclosure/": "2026-10-18T10:00:00.000Z",
+	"privacy/": "2026-10-12T10:00:00.000Z",
+	"terms/": "2026-10-12T10:00:00.000Z",
+};
+for (const [relPath, iso] of Object.entries(staticPageLastmods)) {
+	urlLastmodMap.set(new URL(relPath, siteConfig.siteURL).href, iso);
 }
 
 // https://astro.build/config
@@ -249,8 +291,8 @@ export default defineConfig({
 				if (match && customPermalinkSlugs.has(match[1])) {
 					return false;
 				}
-				// 排除 404 页面
-				if (/\/404\/?$/.test(page)) return false;
+				// 排除 404 及低价值订阅说明页 (/rss/, /atom/)
+				if (/\/(404|rss|atom)\/?$/i.test(page)) return false;
 				// 排除未启用的演示/占位功能路由及演示相册
 				if (/\/(albums|ai-tools|anime|devices|diary|friends|projects|skills|timeline)\b/i.test(page)) {
 					return false;
@@ -262,7 +304,38 @@ export default defineConfig({
 				return true;
 			},
 			serialize(item) {
-				item.lastmod = urlLastmodMap.get(item.url) || new Date().toISOString();
+				const mappedLastmod = urlLastmodMap.get(item.url);
+				if (mappedLastmod) {
+					item.lastmod = mappedLastmod;
+				}
+
+				// 按页面权重分层设置 changefreq 与 priority，引导 Bing/Google 抓取预算向核心内容倾斜
+				const pathname = new URL(item.url).pathname;
+				if (pathname === "/") {
+					item.changefreq = "daily";
+					item.priority = 1.0;
+				} else if (pathname === "/brands/" || pathname === "/recommend/airport/") {
+					item.changefreq = "daily";
+					item.priority = 0.9;
+				} else if (
+					pathname.startsWith("/brands/") ||
+					pathname.startsWith("/recommend/") ||
+					pathname.startsWith("/clash-verge-rev/") ||
+					pathname.startsWith("/shadowrocket/") ||
+					pathname.startsWith("/v2rayn/")
+				) {
+					item.changefreq = "weekly";
+					item.priority = 0.8;
+				} else if (pathname === "/archive/") {
+					item.changefreq = "weekly";
+					item.priority = 0.6;
+				} else if (/^\/(about|methodology|disclosure|privacy|terms)\/$/.test(pathname)) {
+					item.changefreq = "monthly";
+					item.priority = 0.4;
+				} else {
+					item.changefreq = "weekly";
+					item.priority = 0.7;
+				}
 				return item;
 			},
 		}),

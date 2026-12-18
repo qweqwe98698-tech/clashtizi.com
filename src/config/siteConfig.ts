@@ -6,7 +6,7 @@ const SITE_LANG = "zh_CN"; // 语言代码，简体中文
 export const siteConfig: SiteConfig = {
 	title: "Clash梯子网",
 	subtitle: "2026 高速稳定梯子推荐、翻墙机场排行榜与科学上网配置指南",
-	siteURL: "https://clashtizi.homes/", // 请替换为你的站点URL，以斜杠结尾
+	siteURL: "https://clashtizi.lol/", // 请替换为你的站点URL，以斜杠结尾
 	siteStartDate: "2025-01-01", // 站点开始运行日期，用于站点统计组件计算运行天数
 	timeZone: "Asia/Shanghai", // 文章日期使用的 IANA 时区，可改为 Asia/Tokyo、Europe/Berlin 等
 

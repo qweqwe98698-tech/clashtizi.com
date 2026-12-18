@@ -15,9 +15,24 @@ if (!fs.existsSync(postsDir)) {
 	process.exit(0);
 }
 
+const TARGET_ORIGIN = "https://clashtizi.lol";
+// 仅保留 www → apex 规范化 301 跳转（不从被 Bing 除名或已弃用的旧域名 301 跳转，避免惩罚信号传导）
+const LEGACY_HOSTS = ["www.clashtizi.lol"];
+
 const files = fs.readdirSync(postsDir).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
 const redirects = [];
 const vercelRedirects = [];
+
+// 0. Domain-level 301 permanent redirects (legacy domains & www -> apex clashtizi.lol)
+for (const host of LEGACY_HOSTS) {
+	redirects.push(`https://${host}/* ${TARGET_ORIGIN}/:splat 301!`);
+	vercelRedirects.push({
+		source: "/:path*",
+		has: [{ type: "host", value: host }],
+		destination: `${TARGET_ORIGIN}/:path*`,
+		permanent: true,
+	});
+}
 
 for (const file of files) {
 	const content = fs.readFileSync(path.join(postsDir, file), "utf-8");

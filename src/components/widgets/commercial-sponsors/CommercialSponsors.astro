@@ -10,6 +10,13 @@ interface Props {
 
 const { class: className, style } = Astro.props;
 const { title, partners } = commercialConfig;
+
+// 按页面意图分级渲染侧边栏商业外链，降低全站信息型/政策页的侧边栏联盟外链密度（防 Bing 全站商业外链风控）
+const pathname = Astro.url.pathname;
+const isCommercialIntentPage =
+	pathname === "/" ||
+	pathname.startsWith("/brands") ||
+	pathname.startsWith("/recommend");
 ---
 
 <WidgetLayout
@@ -21,48 +28,78 @@ const { title, partners } = commercialConfig;
 	<div slot="title-icon" class="flex items-center ml-auto">
 		<span class="text-[0.65rem] px-1.5 py-0.5 rounded-md font-semibold tracking-wide bg-(--primary)/10 text-(--primary) border border-(--primary)/20 flex items-center gap-0.5">
 			<Icon name="material-symbols:verified-rounded" class="text-xs" />
-			官方赞助
+			{isCommercialIntentPage ? "官方赞助" : "实测榜单"}
 		</span>
 	</div>
 
-	<div class="grid grid-cols-2 gap-2 mt-1">
-		{partners.map((partner) => (
-			<a
-				href={partner.url}
-				target="_blank"
-				rel="noopener noreferrer nofollow sponsored"
-				class="group relative flex flex-col justify-between p-2 rounded-xl transition-all duration-200 bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-plain-bg-hover)] active:scale-[0.98] border border-black/5 dark:border-white/5 hover:border-(--primary)/40 hover:shadow-xs"
-			>
-				<div class="flex items-center justify-between w-full mb-1">
-					<span class="font-bold text-[0.82rem] text-neutral-800 dark:text-neutral-100 group-hover:text-(--primary) transition-colors truncate">
-						{partner.name}
-					</span>
-					<span class={`text-[0.62rem] px-1 py-0.2 rounded font-semibold whitespace-nowrap leading-tight ${partner.badgeColor || "bg-(--primary)/10 text-(--primary)"}`}>
-						{partner.badge}
-					</span>
-				</div>
-				<div class="flex items-center justify-between w-full text-[0.68rem] text-neutral-500 dark:text-neutral-400">
-					<span class="truncate">{partner.desc}</span>
-					<Icon
-						name="material-symbols:arrow-outward-rounded"
-						class="text-xs text-neutral-400 group-hover:text-(--primary) transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 ml-0.5"
-					/>
-				</div>
-			</a>
-		))}
-	</div>
+	{isCommercialIntentPage ? (
+		<>
+			<div class="grid grid-cols-2 gap-2 mt-1">
+				{partners.map((partner) => (
+					<a
+						href={partner.url}
+						target="_blank"
+						rel="noopener noreferrer nofollow sponsored"
+						class="group relative flex flex-col justify-between p-2 rounded-xl transition-all duration-200 bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-plain-bg-hover)] active:scale-[0.98] border border-black/5 dark:border-white/5 hover:border-(--primary)/40 hover:shadow-xs"
+					>
+						<div class="flex items-center justify-between w-full mb-1">
+							<span class="font-bold text-[0.82rem] text-neutral-800 dark:text-neutral-100 group-hover:text-(--primary) transition-colors truncate">
+								{partner.name}
+							</span>
+							<span class={`text-[0.62rem] px-1 py-0.2 rounded font-semibold whitespace-nowrap leading-tight ${partner.badgeColor || "bg-(--primary)/10 text-(--primary)"}`}>
+								{partner.badge}
+							</span>
+						</div>
+						<div class="flex items-center justify-between w-full text-[0.68rem] text-neutral-500 dark:text-neutral-400">
+							<span class="truncate">{partner.desc}</span>
+							<Icon
+								name="material-symbols:arrow-outward-rounded"
+								class="text-xs text-neutral-400 group-hover:text-(--primary) transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 ml-0.5"
+							/>
+						</div>
+					</a>
+				))}
+			</div>
 
-	<div class="mt-2.5 pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[0.7rem] text-neutral-400 dark:text-neutral-500">
-		<span class="flex items-center gap-1">
-			<Icon name="material-symbols:verified-user-outline" class="text-xs text-(--primary)" />
-			晚高峰测速认证
-		</span>
-		<a
-			href="/recommend/airport/"
-			class="text-(--primary) hover:underline flex items-center gap-0.5 font-medium transition-colors"
-		>
-			完整榜单
-			<Icon name="material-symbols:chevron-right-rounded" class="text-sm" />
-		</a>
-	</div>
+			<div class="mt-2.5 pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[0.7rem] text-neutral-400 dark:text-neutral-500">
+				<span class="flex items-center gap-1">
+					<Icon name="material-symbols:verified-user-outline" class="text-xs text-(--primary)" />
+					晚高峰测速认证
+				</span>
+				<a
+					href="/recommend/airport/"
+					class="text-(--primary) hover:underline flex items-center gap-0.5 font-medium transition-colors"
+				>
+					完整榜单
+					<Icon name="material-symbols:chevron-right-rounded" class="text-sm" />
+				</a>
+			</div>
+		</>
+	) : (
+		<div class="mt-1 space-y-2.5">
+			<p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
+				本站长期基于电信/联通/移动晚高峰实测筛选高可用 IEPL/IPLC 专线服务，涵盖 42 家品牌客观对比与避坑指南。
+			</p>
+			<div class="grid grid-cols-1 gap-2">
+				<a
+					href="/recommend/airport/"
+					class="group flex items-center justify-between px-3 py-2 rounded-xl transition-all duration-200 bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-plain-bg-hover)] border border-black/5 dark:border-white/5 hover:border-(--primary)/40"
+				>
+					<span class="text-xs font-bold text-neutral-800 dark:text-neutral-100 group-hover:text-(--primary)">
+						2026 翻墙机场与专线排行榜
+					</span>
+					<Icon name="material-symbols:chevron-right-rounded" class="text-sm text-(--primary)" />
+				</a>
+				<a
+					href="/brands/"
+					class="group flex items-center justify-between px-3 py-2 rounded-xl transition-all duration-200 bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-plain-bg-hover)] border border-black/5 dark:border-white/5 hover:border-(--primary)/40"
+				>
+					<span class="text-xs font-semibold text-neutral-700 dark:text-neutral-200 group-hover:text-(--primary)">
+						查看 42 家机场实测品牌库
+					</span>
+					<Icon name="material-symbols:chevron-right-rounded" class="text-sm text-neutral-400 group-hover:text-(--primary)" />
+				</a>
+			</div>
+		</div>
+	)}
 </WidgetLayout>

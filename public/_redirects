@@ -1,4 +1,5 @@
 # Cloudflare Pages 301 Redirects
+https://www.clashtizi.lol/* https://clashtizi.lol/:splat 301!
 /posts/airport-alternatives-vps-vpn-router-comparison-guide/ /recommend/airport-alternatives/ 301
 /posts/airport-alternatives-vps-vpn-router-comparison-guide /recommend/airport-alternatives/ 301
 /posts/airport-buyers-complete-choice-guide/ /recommend/choose-airport/ 301

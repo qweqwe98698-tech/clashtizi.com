@@ -1,5 +1,5 @@
 /**
- * Auto SEO & GEO Master Publisher for clashtizi.com
+ * Auto SEO & GEO Master Publisher for clashtizi.lol
  * Automates 4-day generation and publishing of in-depth (万字级/深度) SEO & GEO matrix pillar articles
  * powered by DeepSeek API (deepseek-chat).
  *
@@ -538,7 +538,7 @@ pinned: false
    - Frontmatter 之后紧跟加粗的 \`> **核心导读 (TL;DR)**\` 引用块。
    - 给出 3~4 条直奔主题的结构化结论（包括物理链路优劣、晚高峰丢包根源、客户端调优关键点以及推荐的专线品牌）。
    - 紧随导读后加入官方合规披露提示：
-     \`> ℹ️ **合规与透明度披露**：本文包含商业合作品牌评测。clashtizi.com 始终坚持客观中立测试原则，所有实测数据均基于真实网络节点采样。文中所涉合作品牌赞助链接带有规范合规标记，赞助机制绝不影响用户实际支付价格与评测公正性。\`
+     \`> ℹ️ **合规与透明度披露**：本文包含商业合作品牌评测。clashtizi.lol 始终坚持客观中立测试原则，所有实测数据均基于真实网络节点采样。文中所涉合作品牌赞助链接带有规范合规标记，赞助机制绝不影响用户实际支付价格与评测公正性。\`
 
 4. **原生 6 大合作品牌对比大表格 (速查表)**：
    - 必须制作一张格式规整的 Markdown 对比大表格，完整列出上述 6 大合作品牌：
@@ -561,7 +561,7 @@ pinned: false
    - 包含至少 4 个高频网络痛点排障方案（如节点超时全红、打不开国外网站但国内正常、ChatGPT 1020 报错拦截等），给出清晰的排查分支与解决步骤。
 
 9. **全站内链闭环**：
-   - 在正文中自然嵌入 clashtizi.com 站内已验证的核心高权重页面链接：
+   - 在正文中自然嵌入 clashtizi.lol 站内已验证的核心高权重页面链接：
      - 排行榜权威首页：[2026 翻墙机场推荐与专线节点排行榜速查](/recommend/airport/)
      - Sing-box 配置指南：[Sing-box 全能通用配置与路由规则教程](/tutorials/sing-box-config/)
      - Shadowrocket 配置教程：[Shadowrocket 小火箭 iOS 安装与分流教程](/shadowrocket/)
@@ -767,7 +767,7 @@ pinned: false
 > 2. 推荐选择具备 IEPL/IPLC 物理专线大厂，彻底告别晚高峰国际出口公网拥堵与高丢包。
 > 3. 支持 Windows、macOS、iOS、Android 全平台客户端一键导入与 TUN 模式深度调优。
 
-> ℹ️ **合规与透明度披露**：本文包含商业合作品牌评测。clashtizi.com 始终坚持客观中立测试原则，所有实测数据均基于真实网络节点采样。文中所涉合作品牌赞助链接带有规范合规标记，赞助机制绝不影响用户实际支付价格与评测公正性。
+> ℹ️ **合规与透明度披露**：本文包含商业合作品牌评测。clashtizi.lol 始终坚持客观中立测试原则，所有实测数据均基于真实网络节点采样。文中所涉合作品牌赞助链接带有规范合规标记，赞助机制绝不影响用户实际支付价格与评测公正性。
 
 ## 2026 优质稳定翻墙机场速查表
 

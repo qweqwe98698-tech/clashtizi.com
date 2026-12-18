@@ -18,7 +18,7 @@ pinned: false
 > - **sing-box 规则引擎的核心是 `route.rules` 的匹配优先级与 `rule_set` 的本地缓存**：远程规则集必须配合 `download_detour` 与 `update_interval`，否则每次启动都拉取 GitHub raw 会造成 DNS 泄漏与首包延迟。
 > - **客户端调优关键点**：TUN 模式必须开启 `auto_route` 与 `strict_route`，DNS 走 `fakeip` 或本地 `dns.strategy`，避免系统 DNS 绕过代理造成污染；Linux 网关侧务必调 `net.core.default_qdisc=fq` 与 `net.ipv4.tcp_congestion_control=bbr`。
 
-> ℹ️ **合规与透明度披露**：本文包含商业合作品牌评测。clashtizi.com 始终坚持客观中立测试原则，所有实测数据均基于真实网络节点采样。文中所涉合作品牌赞助链接带有规范合规标记，赞助机制绝不影响用户实际支付价格与评测公正性。
+> ℹ️ **合规与透明度披露**：本文包含商业合作品牌评测。clashtizi.lol 始终坚持客观中立测试原则，所有实测数据均基于真实网络节点采样。文中所涉合作品牌赞助链接带有规范合规标记，赞助机制绝不影响用户实际支付价格与评测公正性。
 
 ---
 

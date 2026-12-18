@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-const siteUrl = import.meta.env.SITE || "https://clashtizi.homes/";
+const siteUrl = import.meta.env.SITE || "https://clashtizi.lol/";
 
 const robotsTxt = `
 User-agent: Googlebot
@@ -24,8 +24,6 @@ Allow: /
 Disallow: /pio/
 
 Sitemap: ${new URL("sitemap-index.xml", siteUrl).href}
-Sitemap: ${new URL("sitemap-0.xml", siteUrl).href}
-Sitemap: ${new URL("sitemap.xml", siteUrl).href}
 `.trim();
 
 export const GET: APIRoute = () => {

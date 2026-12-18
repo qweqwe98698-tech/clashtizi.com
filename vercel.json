@@ -51,6 +51,17 @@
 	"cleanUrls": true,
 	"redirects": [
 		{
+			"source": "/:path*",
+			"has": [
+				{
+					"type": "host",
+					"value": "www.clashtizi.lol"
+				}
+			],
+			"destination": "https://clashtizi.lol/:path*",
+			"permanent": true
+		},
+		{
 			"source": "/posts/airport-alternatives-vps-vpn-router-comparison-guide",
 			"destination": "/recommend/airport-alternatives/",
 			"permanent": true
